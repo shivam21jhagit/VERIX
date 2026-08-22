@@ -1,0 +1,43 @@
+VERIX Project Requirements
+==========================
+
+Runtime
+-------
+Node.js 18+
+npm
+
+Backend
+-------
+Node.js
+Express
+MongoDB
+Mongoose
+JSON Web Token (JWT)
+
+Frontend
+--------
+React
+Vite
+Lucide React
+
+Blockchain
+----------
+Solidity
+Hardhat
+EVM-compatible wallet
+
+Mobile
+------
+Android Studio
+Android SDK
+Java/JDK
+
+Development Tools
+-----------------
+Git
+VS Code
+
+Optional
+--------
+Docker
+Docker Compose

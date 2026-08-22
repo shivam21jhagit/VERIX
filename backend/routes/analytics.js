@@ -1,0 +1,4 @@
+import express from "express";import Credential from "../models/Credential.js";import User from "../models/User.js";import {requireAuth} from "../middleware/auth.js";
+const r=express.Router();
+r.get("/overview",requireAuth,async(req,res)=>{const [issued,received,active,revoked,expired]=await Promise.all([Credential.countDocuments({issuer:req.userId}),Credential.countDocuments({holder:req.userId}),Credential.countDocuments({$or:[{issuer:req.userId},{holder:req.userId}],status:"ACTIVE"}),Credential.countDocuments({issuer:req.userId,status:"REVOKED"}),Credential.countDocuments({issuer:req.userId,status:"EXPIRED"})]);const u=await User.findById(req.userId).select("stats role organization");res.json({issued,received,active,revoked,expired,verifications:u?.stats?.verifications||0,role:u?.role||null,organization:u?.organization||null})});
+export default r;

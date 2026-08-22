@@ -1,0 +1,12 @@
+import express from 'express';
+import crypto from 'crypto';
+import Waitlist from '../models/Waitlist.js';
+import Referral from '../models/Referral.js';
+import Subscription from '../models/Subscription.js';
+import { requireAuth } from '../middleware/auth.js';
+const router=express.Router();
+router.post('/waitlist',async(req,res)=>{const {email,name,useCase,source,consent}=req.body||{};if(!email||!consent)return res.status(400).json({message:'Email and consent are required'});const item=await Waitlist.findOneAndUpdate({email:email.toLowerCase()},{email:email.toLowerCase(),name:name||'',useCase:useCase||'STUDENT',source:source||'landing',consent:true},{new:true,upsert:true,setDefaultsOnInsert:true});res.status(201).json({joined:true,id:item._id});});
+router.post('/referral',requireAuth,async(req,res)=>{let item=await Referral.findOne({referrer:req.userId});if(!item)item=await Referral.create({referrer:req.userId,code:crypto.randomBytes(5).toString('hex').toUpperCase()});res.json({code:item.code,uses:item.uses,rewardStatus:item.rewardStatus});});
+router.get('/plans',async(req,res)=>res.json({currency:'INR',plans:[{id:'FREE',name:'Free',monthly:0,features:['Wallet','Basic verification','3 credentials']},{id:'STARTER',name:'Starter',monthly:499,features:['Unlimited credentials','Advanced sharing','Verification history']},{id:'GROWTH',name:'Growth',monthly:2499,features:['Issuer dashboard','Bulk issuance','API access','Analytics']},{id:'ENTERPRISE',name:'Enterprise',monthly:null,features:['SSO','Custom limits','Dedicated support','SLA']}]}));
+router.get('/subscription',requireAuth,async(req,res)=>{const sub=await Subscription.findOne({organization:req.userId}).sort({createdAt:-1});res.json(sub||{plan:'FREE',status:'NONE'});});
+export default router;

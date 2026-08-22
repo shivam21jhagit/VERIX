@@ -1,0 +1,1 @@
+require("@nomicfoundation/hardhat-toolbox");module.exports={solidity:"0.8.24",networks:{hardhat:{},localhost:{url:"http://128.0.0.1:8545"}}};

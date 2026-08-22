@@ -1,0 +1,12 @@
+import {useEffect,useState} from 'react';
+import {ShieldCheck,CheckCircle2,Circle,Activity,LockKeyhole} from 'lucide-react';
+import {getPassport,getProductionStatus} from '../api/production';
+export default function Passport(){
+ const [passport,setPassport]=useState(null),[status,setStatus]=useState(null),[loading,setLoading]=useState(true);
+ useEffect(()=>{Promise.all([getPassport(),getProductionStatus()]).then(([a,b])=>{setPassport(a.data);setStatus(b.data)}).finally(()=>setLoading(false))},[]);
+ if(loading)return <div className="page"><div className="center">Loading Trust Passport…</div></div>;
+ return <div className="page"><div className="hero"><div><div className="eyebrow">VERIX TRUST PASSPORT</div><h1>Your complete trust journey.</h1><p className="muted">A live view of identity, credentials, wallet readiness and presentation capability.</p></div><span className="pill"><Activity/> Live network</span></div>
+ <div className="grid two"><section className="card"><div className="sectionTitle"><ShieldCheck/> Journey</div>{passport?.journey?.map(x=><div className="row" key={x.key} style={{padding:'12px 0',borderBottom:'1px solid var(--border)'}}>{x.complete?<CheckCircle2/>:<Circle/>}<span>{x.label}</span><span className="muted" style={{marginLeft:'auto'}}>{x.complete?'Ready':'Next'}</span></div>)}</section>
+ <section className="card"><div className="sectionTitle"><LockKeyhole/> Platform readiness</div><div className="kv"><span>API</span><b>{status?.productionReady?'Ready':'Configuration needed'}</b></div><div className="kv"><span>VC Data Model</span><b>{status?.standards?.vcDataModel}</b></div><div className="kv"><span>OpenID4VCI</span><b>{status?.standards?.openid4vci}</b></div><div className="kv"><span>OpenID4VP</span><b>{status?.standards?.openid4vp}</b></div><div className="kv"><span>Held credentials</span><b>{passport?.credentials?.held}</b></div><div className="kv"><span>Issued credentials</span><b>{passport?.credentials?.issued}</b></div></section></div>
+ <section className="card"><div className="sectionTitle">What VERIX can prove</div><div className="grid three"><div className="mini-card"><b>Identity</b><span className="muted">Wallet ownership + DID foundation</span></div><div className="mini-card"><b>Credential</b><span className="muted">Signed VC + hash integrity</span></div><div className="mini-card"><b>Presentation</b><span className="muted">Nonce-bound holder proof</span></div></div></section></div>
+}

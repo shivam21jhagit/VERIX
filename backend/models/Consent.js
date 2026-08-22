@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({holder:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},verifier:{type:mongoose.Schema.Types.ObjectId,ref:'User',default:null},credential:{type:mongoose.Schema.Types.ObjectId,ref:'Credential',required:true},purpose:{type:String,required:true},fields:[{type:String}],status:{type:String,enum:['GRANTED','REVOKED','EXPIRED'],default:'GRANTED'},grantedAt:{type:Date,default:Date.now},expiresAt:{type:Date,default:null},revokedAt:{type:Date,default:null}},{timestamps:true});
+export default mongoose.model('Consent',schema);

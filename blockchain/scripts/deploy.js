@@ -1,0 +1,1 @@
+const hre=require("hardhat");async function main(){const F=await hre.ethers.getContractFactory("IdentityRegistry");const c=await F.deploy();await c.waitForDeployment();console.log(`IdentityRegistry deployed to: ${await c.getAddress()}`)}main().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,7 @@
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+const userSchema=new mongoose.Schema({
+ fullName:{type:String,required:true,trim:true},handle:{type:String,required:true,unique:true,lowercase:true,trim:true,match:/^[a-z0-9_]{3,20}$/},email:{type:String,required:true,unique:true,lowercase:true,trim:true},passwordHash:{type:String,required:true},role:{type:String,enum:["STUDENT","ISSUER","VERIFIER","ADMIN"],default:"STUDENT"},walletAddress:{type:String,default:null},identityHash:{type:String,default:null},identityTxHash:{type:String,default:null},isVerifiedOnChain:{type:Boolean,default:false},did:{type:String,default:null,index:true},didVerifiedAt:{type:Date,default:null},profilePhoto:{type:String,default:null},bio:{type:String,default:"",maxlength:160},organization:{type:String,default:null},stats:{credentialsIssued:{type:Number,default:0},credentialsReceived:{type:Number,default:0},verifications:{type:Number,default:0}}},{timestamps:true});
+userSchema.methods.comparePassword=function(p){return bcrypt.compare(p,this.passwordHash)};
+userSchema.methods.toSafeJSON=function(){return {id:this._id,fullName:this.fullName,handle:this.handle,email:this.email,role:this.role,walletAddress:this.walletAddress,identityHash:this.identityHash,identityTxHash:this.identityTxHash,did:this.did,didVerifiedAt:this.didVerifiedAt,isVerifiedOnChain:this.isVerifiedOnChain,profilePhoto:this.profilePhoto,bio:this.bio,organization:this.organization,stats:this.stats,createdAt:this.createdAt}};
+export default mongoose.model("User",userSchema);

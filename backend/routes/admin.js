@@ -1,0 +1,10 @@
+import express from 'express';
+import User from '../models/User.js';
+import Organization from '../models/Organization.js';
+import Credential from '../models/Credential.js';
+import AuditLog from '../models/AuditLog.js';
+import { requireAuth, requireRole } from '../middleware/auth.js';
+const router=express.Router();
+router.use(requireAuth,requireRole('ADMIN'));
+router.get('/overview',async(req,res)=>{const [users,orgs,credentials,audits]=await Promise.all([User.countDocuments(),Organization.countDocuments(),Credential.countDocuments(),AuditLog.countDocuments()]);res.json({users,organizations:orgs,credentials,auditEvents:audits});});
+export default router;

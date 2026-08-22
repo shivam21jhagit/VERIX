@@ -1,0 +1,3 @@
+import mongoose from "mongoose";
+const organizationSchema=new mongoose.Schema({name:{type:String,required:true,trim:true},slug:{type:String,unique:true,index:true},type:{type:String,enum:["UNIVERSITY","COMPANY","GOVERNMENT","CERTIFIER","OTHER"],default:"OTHER"},owner:{type:mongoose.Schema.Types.ObjectId,ref:"User",required:true},verified:{type:Boolean,default:false},description:{type:String,default:""},website:{type:String,default:""},logoUrl:{type:String,default:""},stats:{issued:{type:Number,default:0},verified:{type:Number,default:0}}},{timestamps:true});
+export default mongoose.model("Organization",organizationSchema);
