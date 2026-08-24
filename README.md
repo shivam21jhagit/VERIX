@@ -1,6 +1,16 @@
-# VERIX
+# VERIX — Trust Network
 
-### Privacy-first infrastructure for portable digital credentials
+> Privacy-preserving credential verification powered by blockchain and zero-knowledge proofs.
+
+## 🚀 Live Demo
+
+**Frontend:** https://verix-ykse.onrender.com
+
+**Backend API:** https://verix-api.onrender.com
+
+## 📦 GitHub Repository
+
+https://github.com/shivam21jhagit/VERIX
 
 VERIX is a digital credential platform designed to make identity and credentials **portable, verifiable, privacy-aware, and independently trusted**.
 
