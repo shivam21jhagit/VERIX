@@ -8,5 +8,5 @@ export const signup = (data) => api.post("/api/auth/signup", data).then((r) => r
 export const login = (data) => api.post("/auth/login", data).then((r) => r.data);
 export const getMe = (token) =>
   api
-    .get("/auth/me", { headers: { Authorization: `Bearer ${token}` } })
+    .get("/api/auth/me", { headers: { Authorization: `Bearer ${token}` } })
     .then((r) => r.data);
