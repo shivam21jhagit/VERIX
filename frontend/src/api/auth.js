@@ -1,4 +1,4 @@
-import api from "./api";
+import { api } from "./api";
 
 export const signup = (data) =>
   api.post("/auth/signup", data).then((r) => r.data);
