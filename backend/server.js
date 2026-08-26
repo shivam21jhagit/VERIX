@@ -54,4 +54,13 @@ app.use("/api/status",statusRoutes);
 app.use("/api/admin",adminRoutes);
 app.use((err,req,res,next)=>{console.error({requestId:req.requestId,error:err?.message});res.status(500).json({message:"Internal server error",requestId:req.requestId});});
 const PORT=process.env.PORT||5000;
-connectDB().then(()=>app.listen(PORT,()=>console.log(`VERIX API running on ${PORT}`))).catch(e=>{console.error(e);process.exit(1)});
+connectDB()
+  .then(() =>
+    app.listen(PORT, "0.0.0.0", () =>
+      console.log(`VERIX API running on ${PORT}`)
+    )
+  )
+  .catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });

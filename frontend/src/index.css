@@ -218,3 +218,77 @@ html[data-theme="dark"] .theme-toggle {
   background: #0c1825;
   color: #e9eef7;
 }
+
+/* Signup error notification */
+
+.signup-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 4px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 12px;
+  background: rgba(127, 29, 29, 0.22);
+  color: #fecaca;
+  animation: signupErrorIn 0.2s ease-out;
+}
+
+.signup-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ef4444;
+  color: white;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.signup-error-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.signup-error-content strong {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.signup-error-content span {
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.signup-error-close {
+  border: 0;
+  background: transparent;
+  color: #fca5a5;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.signup-error-close:hover {
+  color: #ffffff;
+}
+
+@keyframes signupErrorIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
